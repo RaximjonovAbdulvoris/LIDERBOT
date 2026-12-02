@@ -166,11 +166,6 @@ async def on_operator_button(update: Update, context: ContextTypes.DEFAULT_TYPE)
                       kb_msg_id=info.message_id, stage=new_stage,
                       in_progress=False, pending_cleanup=source)
         await _save(context)
-        if action == "ready":
-            try:
-                await context.bot.send_message(chat_id=record.get("user_id", key), text=READY_TEXT)
-            except Exception:
-                logger.warning("Could not notify applicant for %s", key, exc_info=True)
 
     if not await _finish_transfer(context, records, key, record):
         await notice("⚠️ Ayrim eski xabarlar o'chmadi. Botning o'chirish huquqini tekshirib, tugmani qayta bosing. Qayta nusxa yuborilmaydi.")
