@@ -577,11 +577,11 @@ async def get_car_plate(update: Update, context: ContextTypes.DEFAULT_TYPE) -> i
 
     await send_brand_sticker(update.message, 'SUCCESS')
     await update.message.reply_text(
-        "✅ <b>Arizangiz qabul qilindi</b>\n\n"
+        "✅ <b>Arizangiz Lider Wildberries hamkoriga jo‘natildi</b>\n\n"
         f"Ariza kodi: <code>{h(context.user_data['_application_code'])}</code>\n"
-        "Hujjatlaringiz operatorga yuborildi. Natija yoki qo‘shimcha ma’lumot "
-        "kerak bo‘lsa, shu bot orqali xabar beramiz.\n\n"
-        "Aloqa: +998 90 181-91-91",
+        "Hujjatlaringiz operatorga yuborildi.\n\n"
+        "Aloqa: +998 90 181-91-91\n"
+        "Telegram: @WBlider",
         parse_mode="HTML", reply_markup=_regional_keyboard(context),
     )
     clear_application(context)
