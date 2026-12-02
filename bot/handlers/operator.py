@@ -813,14 +813,6 @@ async def _on_operator_button(update: Update, context: ContextTypes.DEFAULT_TYPE
             )
             return
         await checkpoint(context)
-        try:
-            await context.bot.send_message(
-                chat_id=applicant_id,
-                text=READY_TEXT + f"\n📍 <b>{h(_branch(record))}</b>\nAriza: <code>{h(record.get('code') or 'Eski ariza')}</code>",
-                parse_mode="HTML",
-            )
-        except Exception:
-            logger.warning("ready: applicant notification could not be delivered")
         return
 
     if action == "progress":
